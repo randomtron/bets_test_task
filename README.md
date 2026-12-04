@@ -71,7 +71,7 @@ On a fresh database, Alice earns 15 points and takes first place.
 }
 ```
 
-The API returns the top 100 and the requested player's global position. Points are strings to preserve precision. USD is configured out of the box. To add currencies, edit [exchange-rates.config.ts](src/exchange-rates.config.ts), rebuild and restart.
+The API lists the top 100 in ascending order of position (1 to 100 for a full leaderboard). The requested player's global position is returned separately, even outside the top 100. Points are strings to preserve precision. USD is configured out of the box. To add currencies, edit [exchange-rates.config.ts](src/exchange-rates.config.ts), rebuild and restart.
 
 ## 5. Cancel the bet
 
@@ -84,9 +84,6 @@ Once the cancellation commits, the example returns `{"top":[],"player":null}`. C
 
 To run the same check automatically, use `npm run test:e2e` while the service is running. It generates fresh IDs.
 
-## 6. Stop or restart
-
-Press **Ctrl+C** in terminal 1, then run `docker compose down`. Docker keeps the data in named volumes. To restart, repeat step 2.
 
 ## Troubleshooting
 

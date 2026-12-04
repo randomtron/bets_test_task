@@ -34,11 +34,11 @@ export class LeaderboardRepository {
              position::double precision AS position
       FROM ranked
       WHERE position <= ${LEADERBOARD_LIMIT} OR player_id = ${playerId}
-      ORDER BY position
+      ORDER BY position ASC
     `;
 
     return {
-      top: rows.slice(0, LEADERBOARD_LIMIT),
+      top: rows.filter(entry => entry.position <= LEADERBOARD_LIMIT),
       player: rows.find(entry => entry.playerId === playerId) ?? null,
     };
   }

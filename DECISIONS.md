@@ -45,7 +45,7 @@ D11 supersedes the schema and migration tooling.
 
 - **Context.** Ties, zero balances and players outside the first hundred require explicit semantics.
 - **Alternatives.** Share ranks or assign unique positions. Rank all known players or only positive totals. Read the top and player separately or from one snapshot.
-- **Decision.** GET /leaderboard requires a nonempty X-Player-Id header, otherwise return HTTP 400. Sum active points by player and include only positive totals. Order by points descending and playerId ascending in a fixed order. Assign unique one-based positions before limiting the top to 100. Use one SQL statement for the top and requested player's global rank. Return HTTP 200 with top and player, each entry containing playerId, points and position. Use player: null for an unranked player, including an unknown one.
+- **Decision.** GET /leaderboard requires a nonempty X-Player-Id header, otherwise return HTTP 400. Sum active points by player and include only positive totals. Order by points descending and playerId ascending in a fixed order. Assign unique one-based positions before limiting the top to 100. Return those entries in ascending position order, with the leader first. Use one SQL statement for the top and requested player's global rank. Return HTTP 200 with top and player, each entry containing playerId, points and position. Use player: null for an unranked player, including an unknown one.
 - **Rationale and trade-offs.** The cutoff stays deterministic under ties. Both parts reflect one snapshot, even during cancellations. Equal scores can receive different positions.
 
 ## D08 — TypeScript linting
